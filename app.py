@@ -3,7 +3,6 @@ import joblib
 import os
 from src.preprocessor import TextPreprocessor
 
-# Sayfa ayarları
 st.set_page_config(page_title="Sahte Haber Tespit Sistemi", page_icon="📰", layout="centered")
 
 st.title("📰 Yapay Zeka Destekli Sahte Haber Tespit Sistemi")
@@ -26,7 +25,6 @@ else:
     
     user_input = None
     
-    # 1. Sekme: Manuel Metin Girişi
     with tab1:
         text_input = st.text_area("Analiz edilecek haber metnini buraya yapıştırın:", height=200)
         if st.button("🔍 Metni Analiz Et", key="btn_text", use_container_width=True):
@@ -35,7 +33,6 @@ else:
             else:
                 user_input = text_input
 
-    # 2. Sekme: Dosya Yükleme (Hocanın PDF'te istediği özellik)
     with tab2:
         uploaded_file = st.file_uploader("Bir metin (.txt) dosyası yükleyin", type=["txt"])
         if uploaded_file is not None:
@@ -48,7 +45,6 @@ else:
                 else:
                     user_input = file_text
 
-    # Eğer herhangi bir butona basıldıysa ve input varsa tahmin işlemini yap
     if user_input:
         with st.spinner("Yapay zeka analiz ediyor..."):
             prediction = model.predict([user_input])[0]

@@ -44,7 +44,6 @@ class ModelTrainer:
         # 4. Veriyi karıştır (Modelin sağlıklı öğrenmesi için zorunlu)
         df = shuffle(df, random_state=42).reset_index(drop=True)
         
-        # Sadece ihtiyacımız olan 'text' ve 'label' kolonlarını alıp boşlukları temizleyelim
         df = df.dropna(subset=['text', 'label'])
         
         print("Metinler temizleniyor (Veri seti büyük olduğu için 1-2 dakika sürebilir)...")

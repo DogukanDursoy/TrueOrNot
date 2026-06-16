@@ -32,7 +32,6 @@ class TextPreprocessor:
         """
         self.language = language
         
-        # Stopword aramalarını O(1) sürede yapmak için veri yapısını 'set' olarak ayarlıyoruz.
         self.stop_words = set(stopwords.words(self.language))
         
         # str.translate(), regex veya döngülere göre çok daha hızlıdır (C seviyesinde çalışır).
@@ -55,26 +54,19 @@ class TextPreprocessor:
         Returns:
             str: Temizlenmiş ve makine öğrenimi modeline hazır hale gelmiş metin.
         """
-        # Gelen verinin string olup olmadığını kontrol ediyoruz (boş veya NaN veriler için).
         if not isinstance(text, str):
             return ""
 
-        # 1. Küçük harfe çevirme
         text = text.lower()
 
-        # 2. Noktalama işaretlerini temizleme (Optimize edilmiş O(N) hızında C implementasyonu)
         text = text.translate(self.punctuation_table)
 
-        # 3. Kelimelere ayırma
         words = text.split()
 
-        # 4. Stopword filtreleme (set kullandığımız için 'in' operatörü O(1) hızında çalışır)
         cleaned_words = [word for word in words if word not in self.stop_words]
 
-        # 5. Kelimeleri tekrar string olarak birleştirme
         return " ".join(cleaned_words)
 
-# Test amaçlı küçük bir blok (Sadece bu dosya çalıştırılırsa tetiklenir)
 if __name__ == "__main__":
     preprocessor = TextPreprocessor()
     ornek_metin = "BREAKING: The quick brown fox jumps over the lazy dog!!! This is 100% a Fake News test."
